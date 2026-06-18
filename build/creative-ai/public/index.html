@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generator kreacji produktowych</title>
+    <link rel="stylesheet" href="./assets/styles.css?v=20260615-xml-pagination">
+  </head>
+  <body>
+    <div class="app-frame">
+      <aside class="app-sidebar" aria-label="Panel joba">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">AI</div>
+          <div>
+            <strong>CREATIVE.AI</strong>
+            <span>Studio v.2.4</span>
+          </div>
+        </div>
+
+        <section class="sidebar-section">
+          <div class="sidebar-title">
+            <span>Postęp joba</span>
+            <strong id="progressValue">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <p class="job-token" id="connectionStatus">Tryb lokalny</p>
+        </section>
+
+        <section class="sidebar-section">
+          <h2>Metryki sesji</h2>
+          <div class="metric">
+            <span>Produkty</span>
+            <strong id="productCount">1</strong>
+          </div>
+          <div class="metric">
+            <span>Pliki</span>
+            <strong id="fileCount">0</strong>
+          </div>
+          <div class="metric">
+            <span>Status</span>
+            <strong id="jobState">Gotowy</strong>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h2>Etapy</h2>
+          <ol class="steps" id="jobSteps">
+            <li data-step="prepare">Przygotowanie danych</li>
+            <li data-step="upload">Pakowanie plików</li>
+            <li data-step="queue">Dodanie do kolejki</li>
+            <li data-step="generate">Generowanie</li>
+            <li data-step="done">Wyniki</li>
+          </ol>
+          <a class="download-link" id="downloadLink" href="#" hidden>Pobierz ZIP</a>
+          <button class="cancel-link" id="cancelJobBtn" type="button" hidden>Anuluj job</button>
+        </section>
+
+        <section class="sidebar-section history-box">
+          <div class="history-head">
+            <h2>Ostatnie zadania</h2>
+            <button class="text-button" id="refreshJobsBtn" type="button" title="Odśwież historię">↻</button>
+          </div>
+          <input class="history-search" id="historySearch" type="search" placeholder="Szukaj joba">
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </aside>
+
+      <main class="app-main">
+        <header class="commandbar">
+          <div class="source-tabs" role="tablist" aria-label="Źródło produktów">
+            <button class="source-tab is-active" type="button" data-source="manual">Manualny upload</button>
+            <button class="source-tab" type="button" data-source="xml">Feed XML / API</button>
+          </div>
+          <div class="commandbar-actions">
+            <div class="cost-chip">
+              <span>Koszt szacowany</span>
+              <strong id="topEstimatedCost">$0.00</strong>
+            </div>
+            <button class="primary-button glow-button" type="submit" form="jobForm">Generuj kreacje</button>
+          </div>
+        </header>
+
+        <section class="page-head">
+          <p class="eyebrow">Kreator reklamy · MVP</p>
+          <h1>Nowe zadanie generowania kreacji</h1>
+          <p>Skonfiguruj parametry, dodaj produkty i copy. Silnik AI dopasuje tło, oświetlenie i kompozycję pod wybrany placement.</p>
+        </section>
+
+        <section class="results-box" id="resultsBox" hidden>
+          <div class="panel-headline">
+            <div>
+              <p class="eyebrow">Wyniki</p>
+              <h2>Wygenerowane kreacje</h2>
+            </div>
+            <span id="resultsCount">0</span>
+          </div>
+          <div class="results-list" id="resultsList"></div>
+        </section>
+
+        <section class="result-preview-panel" id="resultPreviewPanel" hidden>
+          <div class="panel-headline">
+            <div>
+              <p class="eyebrow">Podgląd wyniku</p>
+              <h2 id="resultPreviewTitle">Kreacja</h2>
+            </div>
+            <div class="preview-actions">
+              <a class="secondary-button compact-button" id="resultPreviewOpen" href="#" target="_blank" rel="noreferrer">Otwórz PNG</a>
+              <button class="secondary-button compact-button" id="resultPreviewClose" type="button">Zamknij</button>
+            </div>
+          </div>
+          <div class="comparison-grid">
+            <figure>
+              <figcaption>Zdjęcie wejściowe</figcaption>
+              <img id="resultPreviewInput" alt="Zdjęcie wejściowe produktu">
+            </figure>
+            <figure>
+              <figcaption>Wygenerowana kreacja</figcaption>
+              <img id="resultPreviewOutput" alt="Wygenerowana kreacja">
+            </figure>
+          </div>
+        </section>
+
+        <form id="jobForm" class="tool-form">
+          <label class="wide-field">
+            Nazwa joba
+            <input id="jobName" name="jobName" type="text" placeholder="Opcjonalnie, np. Kampania czerwiec - krzesła zielone">
+          </label>
+
+          <section class="form-section">
+            <div class="section-label">
+              <span>01</span>
+              <h2>Parametry kreacji</h2>
+            </div>
+            <div class="settings-grid">
+              <label>
+                Cel kreacji
+                <select id="campaignGoal">
+                  <option value="ctr">Podniesienie CTR</option>
+                  <option value="sales">Sprzedaż produktu</option>
+                  <option value="awareness">Rozpoznawalność</option>
+                  <option value="catalog_test">Test katalogowy</option>
+                  <option value="promo">Promocja/oferta</option>
+                </select>
+              </label>
+              <label>
+                Placement
+                <select id="placement">
+                  <option value="meta_feed">Meta Feed 1:1</option>
+                  <option value="meta_story">Meta Story 9:16</option>
+                  <option value="google_display">Google Display 16:9</option>
+                  <option value="square">Kwadrat 1:1</option>
+                </select>
+              </label>
+              <label>
+                Styl wizualny
+                <select id="visualStyle">
+                  <option value="premium">Premium</option>
+                  <option value="lifestyle">Lifestyle</option>
+                  <option value="ecommerce">Ecommerce clean</option>
+                  <option value="minimal">Minimalistyczny</option>
+                  <option value="bold_performance">Performance bold</option>
+                  <option value="natural">Naturalny</option>
+                  <option value="fashion_editorial">Moda / editorial</option>
+                </select>
+              </label>
+              <label>
+                Sceneria
+                <select id="scenePreset">
+                  <option value="studio">Studio produktowe</option>
+                  <option value="home">Wnętrze domowe</option>
+                  <option value="kitchen">Kuchnia / food</option>
+                  <option value="bathroom">Łazienka / beauty</option>
+                  <option value="desk">Biurko / office</option>
+                  <option value="outdoor">Outdoor / natura</option>
+                  <option value="urban">Miasto / fashion</option>
+                  <option value="fashion_editorial">Studio fashion editorial</option>
+                </select>
+              </label>
+              <label>
+                Liczba wariantów
+                <select id="variantCount">
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                  <option value="8">8</option>
+                </select>
+              </label>
+              <label>
+                Rozmiar
+                <select id="resolution">
+                  <option value="1K">1K</option>
+                  <option value="2K">2K</option>
+                  <option value="4K">4K</option>
+                </select>
+              </label>
+              <label>
+                Jakość modelu
+                <select id="imageQuality">
+                  <option value="low">Low - szkic</option>
+                  <option value="medium" selected>Medium - test</option>
+                  <option value="high">High - finał</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-label with-toggle">
+              <div>
+                <span>02</span>
+                <h2>Treści reklamowe i branding</h2>
+              </div>
+              <label class="switch-option">
+                <input id="noAdCopy" type="checkbox">
+                <span>Bez tekstów reklamowych</span>
+              </label>
+            </div>
+            <div class="copy-grid" id="copyGrid">
+              <label>
+                Nagłówek
+                <input id="headline" name="headline" type="text" placeholder="Opcjonalnie, np. Nowość, którą od razu widać">
+              </label>
+              <label>
+                Podtytuł
+                <input id="subtitle" name="subtitle" type="text" placeholder="Opcjonalnie, np. Dostępny już online">
+              </label>
+              <label>
+                Benefit
+                <input id="benefit" name="benefit" type="text" placeholder="Opcjonalnie, np. Lżejsza codzienna rutyna">
+              </label>
+              <label>
+                CTA
+                <input id="cta" name="cta" type="text" placeholder="Opcjonalnie, np. Sprawdź teraz">
+              </label>
+              <label>
+                Promocja / oferta
+                <input id="offer" name="offer" type="text" placeholder="Np. -20% tylko dziś">
+              </label>
+              <label class="brand-colors-field">
+                Kolory marki
+                <input id="brandColors" name="brandColors" type="text" placeholder="Np. różowy #ff4fb8, czarny #111111">
+              </label>
+            </div>
+
+            <div class="options-row">
+              <label class="check-option">
+                <input id="consistentSeries" type="checkbox" checked>
+                <span>Spójna seria dla wszystkich produktów</span>
+              </label>
+              <label class="check-option">
+                <input id="preservePackaging" type="checkbox" checked>
+                <span>Zachowaj opakowanie i etykietę produktu</span>
+              </label>
+            </div>
+
+            <div class="asset-grid">
+              <label class="asset-upload">
+                <span>Logo marki</span>
+                <small>PNG / SVG, używane bezpośrednio w kreacji</small>
+                <input id="brandLogoFile" type="file" accept="image/*">
+              </label>
+              <label class="asset-upload">
+                <span>Referencja stylu</span>
+                <small>Przykładowy post jako wzór układu i klimatu</small>
+                <input id="styleReferenceFile" type="file" accept="image/*">
+              </label>
+            </div>
+
+            <label class="wide-field">
+              Dodatkowe wytyczne
+              <textarea id="customInstructions" rows="4" placeholder="Np. jasne tło, bez ludzi, mocny kontrast tekstu, naturalne cienie"></textarea>
+            </label>
+          </section>
+
+          <section class="form-section source-panel is-active" id="manualPanel" data-source-panel="manual">
+            <div class="panel-headline">
+              <div class="section-label">
+                <span>03</span>
+                <h2>Produkty dodane ręcznie</h2>
+              </div>
+              <button class="secondary-button compact-button" type="button" id="addProductBtn">Dodaj produkt</button>
+            </div>
+            <div id="productsList" class="products-list"></div>
+          </section>
+
+          <section class="form-section source-panel" id="xmlPanel" data-source-panel="xml">
+            <div class="panel-headline">
+              <div class="section-label">
+                <span>03</span>
+                <h2>Podgląd produktów z XML</h2>
+              </div>
+              <button class="secondary-button compact-button" type="button" id="previewXmlBtn">Wczytaj feed</button>
+            </div>
+
+            <div class="xml-inputs">
+              <label>
+                URL feedu XML
+                <input id="xmlUrl" type="url" placeholder="https://sklep.pl/feed.xml">
+              </label>
+              <label>
+                Plik XML
+                <input id="xmlFile" type="file" accept=".xml,text/xml,application/xml">
+              </label>
+            </div>
+
+            <div class="xml-toolbar">
+              <label>
+                Szukaj produktu
+                <input id="xmlSearch" type="search" placeholder="Nazwa, SKU, marka lub kategoria">
+              </label>
+              <div class="xml-actions">
+                <button class="secondary-button compact-button" type="button" id="selectVisibleXmlBtn">Zaznacz widoczne</button>
+                <button class="secondary-button compact-button" type="button" id="clearXmlSelectionBtn">Odznacz</button>
+              </div>
+            </div>
+
+            <div class="xml-summary" id="xmlSummary">Najpierw wczytaj feed, potem wybierz produkty do generowania.</div>
+            <div class="xml-products" id="xmlProducts"></div>
+            <div class="xml-pagination" id="xmlPagination" hidden>
+              <button class="secondary-button compact-button" type="button" id="xmlPrevPageBtn">Poprzednia</button>
+              <span id="xmlPageInfo">Strona 1 z 1</span>
+              <button class="secondary-button compact-button" type="button" id="xmlNextPageBtn">Następna</button>
+            </div>
+          </section>
+
+          <section class="job-summary" aria-label="Podsumowanie zadania">
+            <div class="summary-title">Podsumowanie zadania</div>
+            <div>
+              <span>Produkty</span>
+              <strong id="summaryProducts">1</strong>
+            </div>
+            <div>
+              <span>Warianty / produkt</span>
+              <strong id="summaryVariants">1</strong>
+            </div>
+            <div>
+              <span>Łącznie obrazów</span>
+              <strong id="summaryTotalImages">1</strong>
+            </div>
+            <div>
+              <span>Koszt orientacyjny</span>
+              <strong id="summaryEstimatedCost">od $0.05</strong>
+            </div>
+            <div>
+              <span>Copy</span>
+              <strong id="summaryCopyMode">Z tekstem</strong>
+            </div>
+            <div>
+              <span>Referencje</span>
+              <strong id="summaryReferences">Produkt</strong>
+            </div>
+            <div class="actions">
+              <button type="button" class="secondary-button" id="resetBtn">Wyczyść formularz</button>
+              <button type="submit" class="primary-button glow-button" id="startBtn">Utwórz zadanie</button>
+            </div>
+          </section>
+        </form>
+
+      </main>
+    </div>
+
+    <template id="productTemplate">
+      <article class="product-card">
+        <div class="product-head">
+          <label>
+            Nazwa produktu
+            <input class="product-name" type="text" placeholder="Produkt">
+          </label>
+          <button class="remove-button" type="button" aria-label="Usuń produkt" title="Usuń produkt">×</button>
+        </div>
+        <label>
+          Opis produktu
+          <textarea class="product-description" rows="2" placeholder="Opcjonalnie: najważniejsze cechy, wariant, zastosowanie albo ograniczenia"></textarea>
+        </label>
+        <label class="drop-zone">
+          <input class="product-files" type="file" accept="image/*" multiple>
+          <span>Dodaj zdjęcia produktu</span>
+          <small>Do 4 obrazów · max 12 MB</small>
+        </label>
+        <div class="preview-grid"></div>
+      </article>
+    </template>
+
+    <script src="./assets/app.js?v=20260615-xml-pagination"></script>
+  </body>
+</html>

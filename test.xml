@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <metadata>
+      <ref_application_id>160825592398259</ref_application_id>
+      <ref_asset_id>MdRupEiBwo6gYKjrIC9cuXbDANGpZyhn</ref_asset_id>
+    </metadata>
+    <title>ODM PL</title>
+    <link>https://onedaymore.pl</link>
+    <description>WooCommerce Product Feed PRO - This product feed is created with the Product Feed PRO for WooCommerce plugin from AdTribes.io. For all your support questions check out our FAQ on https://www.adtribes.io or e-mail to: support@adtribes.io </description>
+	<item>
+      <g:id>2992742</g:id>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:description><![CDATA[Mini pistolet do masażu pulsacyjnego Joga Piękna to kompaktowe urządzenie stworzone, by szybko i skutecznie zmniejszać napięcia mięśniowe, pobudzać mikrokrążenie i wspierać naturalną regenerację tkanek. Dzięki precyzyjnym impulsom masującym działa zarówno powierzchniowo, jak i głębiej, co sprawia, że jest doskonałym narzędziem po treningu, podczas pracy przy komputerze i w codziennej pielęgnacji ciała.]]></g:description>
+	  <g:image_link>https://jogapiekna.com/wp-content/uploads/2025/12/mini-pistolet-pulsacyjny-masaz_02.jpg</g:image_link>
+	  <g:image_link>https://jogapiekna.com/wp-content/uploads/2025/12/mini-pistolet-pulsacyjny-masaz_04.jpg</g:image_link>
+	  <g:image_link>https://jogapiekna.com/wp-content/uploads/2025/12/mini-pistolet-pulsacyjny-masaz_09.jpg</g:image_link>
+      <g:link>https://jogapiekna.com/produkt/mini-pistolet-do-masazu-pulsacyjnego/</g:link>
+      <g:title>Mini pistolet do masażu pulsacyjnego Joga Piękna</g:title>
+      <g:price>19.90PLN</g:price>
+    </item>
+	<item>
+      <g:id>2992743</g:id>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:description><![CDATA[Zatroszcz się o kondycję swojej skóry. Naturalna eko poduszka przeciwzmarszczkowa Bye Bye Wrinkles z poszewką bambusową z dodatkiem alg ma właściwości pielęgnujące i kojące skórę. Wypełnienie oczyszczonymi łuskami gryki ułatwia zasypianie i dba o Twój komfort w czasie snu.]]></g:description>
+	  <g:image_link>https://jogapiekna.com/wp-content/uploads/2020/02/byebyewrinkles_natural_poduszka-algi-ecru.jpg</g:image_link>
+      <g:link>https://jogapiekna.com/produkt/poduszka-antyzmarszczkowa-z-poszewka-bambusowa-z-algami/</g:link>
+      <g:title>Poduszka antyzmarszczkowa NATURAL z bambusem, algami i łuską gryki</g:title>
+      <g:price>19.90PLN</g:price>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,13 @@
+Options -Indexes
+
+RewriteEngine On
+RewriteBase /app/
+
+RewriteRule ^api/xml/preview$ api/xml/preview.php [L,QSA]
+RewriteRule ^api/jobs/start$ api/jobs/start.php [L,QSA]
+RewriteRule ^api/jobs/status$ api/jobs/status.php [L,QSA]
+RewriteRule ^api/jobs/download$ api/jobs/download.php [L,QSA]
+RewriteRule ^api/jobs/cancel$ api/jobs/cancel.php [L,QSA]
+RewriteRule ^api/jobs/list$ api/jobs/list.php [L,QSA]
+RewriteRule ^api/jobs/file$ api/jobs/file.php [L,QSA]
+RewriteRule ^api/dev/process$ api/dev/process.php [L,QSA]

@@ -1,0 +1,6 @@
+*
+!.gitignore
+!.gitkeep
+!tmp/
+tmp/*
+!tmp/.gitkeep

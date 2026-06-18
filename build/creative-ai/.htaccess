@@ -1,0 +1,23 @@
+Options -Indexes
+
+RewriteEngine On
+
+RewriteRule ^(?:config|src|cron|scripts|storage)(?:/|$) - [F,L]
+RewriteRule ^(?:README\.md|\.gitignore)$ - [F,L]
+
+RewriteRule ^api/xml/preview$ public/api/xml/preview.php [L,QSA]
+RewriteRule ^api/jobs/start$ public/api/jobs/start.php [L,QSA]
+RewriteRule ^api/jobs/status$ public/api/jobs/status.php [L,QSA]
+RewriteRule ^api/jobs/download$ public/api/jobs/download.php [L,QSA]
+RewriteRule ^api/jobs/cancel$ public/api/jobs/cancel.php [L,QSA]
+RewriteRule ^api/jobs/list$ public/api/jobs/list.php [L,QSA]
+RewriteRule ^api/jobs/file$ public/api/jobs/file.php [L,QSA]
+RewriteRule ^api/dev/process$ public/api/dev/process.php [L,QSA]
+
+RewriteRule ^assets/(.*)$ public/assets/$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ public/index.html [L]
+
+DirectoryIndex public/index.html
